@@ -1,0 +1,50 @@
+package main
+
+import "fmt"
+
+type Counter struct {
+	Value int
+}
+
+func main() {
+	m := map[string]Counter{
+		"a": {Value: 1},
+		"b": {Value: 2},
+		"c": {Value: 3},
+	}
+
+	// p := &m["a"]
+	// m["a"].Value++
+	// fmt.Println(p)
+
+	fmt.Println("iteration 1:")
+	for k, v := range m {
+		fmt.Println(k, v.Value)
+	}
+
+	fmt.Println("iteration 2:")
+	for k, v := range m {
+		fmt.Println(k, v.Value)
+	}
+
+	big := make(map[int][128]byte)
+	for i := 0; i < 100_000; i++ {
+		big[i] = [128]byte{}
+	}
+	for i := 0; i < 100_000; i++ {
+		delete(big, i)
+	}
+	fmt.Println("after delete len:", len(big))
+
+	clear(big)
+	fmt.Println("after clear len:", len(big))
+
+	dyn := map[int]int{1: 10, 2: 20}
+	for k := range dyn {
+		dyn[k+10] = k * 10
+		if len(dyn) > 6 {
+			break
+		}
+	}
+	fmt.Println("dyn len:", len(dyn))
+}

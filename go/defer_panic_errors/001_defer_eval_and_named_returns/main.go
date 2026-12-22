@@ -47,24 +47,24 @@ func f4() (x int) {
 
 func evalOrder() {
 	a := 1
-	defer fmt.Println("arg:", a)
+	defer fmt.Println("arg:", a) // 2
 	defer func() {
-		fmt.Println("closure:", a)
+		fmt.Println("closure:", a) // 1
 	}()
 
 	b := Box{V: 10}
-	defer b.PrintVal()
-	defer b.PrintPtr()
+	defer b.PrintVal() // 10
+	defer b.PrintPtr() // 20
 
 	a = 2
 	b.V = 20
-	fmt.Println("body:", a, b.V)
+	fmt.Println("body:", a, b.V) // 2 20
 }
 
 func main() {
-	fmt.Println("f1:", f1())
-	fmt.Println("f2:", f2())
-	fmt.Println("f3:", f3())
-	fmt.Println("f4:", f4())
+	fmt.Println("f1:", f1()) // 1
+	fmt.Println("f2:", f2()) // 2
+	fmt.Println("f3:", f3()) // 5
+	fmt.Println("f4:", f4()) // 10
 	evalOrder()
 }

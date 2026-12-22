@@ -15,9 +15,10 @@ func mutate(s []int) {
 func appendMore(s []int) {
 	// len = 3 cap = 4 [100, 200, 3 | 4]
 	s = append(s, 5, 6)
-	// len = 5, cap = 8 [100, 200, 5, 6]
+	// len = 5, cap = 8 [100, 200, 3, 5, 6]
+	// [REVIEW] Потерян элемент 3: len=5 правильно, но в массиве записано 4 элемента. append копирует все len(s)=3 элементов ([100, 200, 3]) и дописывает 5, 6 — получится [100, 200, 3, 5, 6] (и соответственно на стр. 20 тоже).
 	s[0] = 999
-	fmt.Printf("inside appendMore: %v len=%d cap=%d\n", s, len(s), cap(s)) // len = 5, cap = 8 [999, 200, 5, 6]
+	fmt.Printf("inside appendMore: %v len=%d cap=%d\n", s, len(s), cap(s)) // len = 5, cap = 8 [999, 200, 3Б 5, 6]
 }
 
 func main() {

@@ -47,14 +47,14 @@ func f4() (x int) {
 
 func evalOrder() {
 	a := 1
-	defer fmt.Println("arg:", a)
+	defer fmt.Println("arg:", a) // 1
 	defer func() {
-		fmt.Println("closure:", a)
+		fmt.Println("closure:", a) // работаем с переменной a перед return, в нашем случае будет 2
 	}()
 
 	b := Box{V: 10}
-	defer b.PrintVal() // 10
-	defer b.PrintPtr() // 20
+	defer b.PrintVal() // 10 - работаем с копией
+	defer b.PrintPtr() // 20 - работаем с адресом где хранится переменная
 
 	a = 2
 	b.V = 20
@@ -65,6 +65,6 @@ func main() {
 	fmt.Println("f1:", f1()) // 1
 	fmt.Println("f2:", f2()) // 2
 	fmt.Println("f3:", f3()) // 5
-	fmt.Println("f4:", f4())
+	fmt.Println("f4:", f4()) // 13
 	evalOrder()
 }

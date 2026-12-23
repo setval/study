@@ -47,9 +47,9 @@ func f4() (x int) {
 
 func evalOrder() {
 	a := 1
-	defer fmt.Println("arg:", a) // 2
+	defer fmt.Println("arg:", a)
 	defer func() {
-		fmt.Println("closure:", a) // 1
+		fmt.Println("closure:", a)
 	}()
 
 	b := Box{V: 10}
@@ -65,6 +65,6 @@ func main() {
 	fmt.Println("f1:", f1()) // 1
 	fmt.Println("f2:", f2()) // 2
 	fmt.Println("f3:", f3()) // 5
-	fmt.Println("f4:", f4()) // 10
+	fmt.Println("f4:", f4())
 	evalOrder()
 }
